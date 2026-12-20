@@ -1,0 +1,27 @@
+# Environment & secrets (never commit real secrets)
+.env
+.env.local
+*.pem
+*.key
+
+# Java / Maven
+target/
+*.class
+*.jar
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
