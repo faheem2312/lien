@@ -6,7 +6,7 @@
 
 ## Context
 
-The LIEN Master Blueprint specifies the approved technology families (Java / Spring Boot, Next.js / React / TypeScript, PostgreSQL / PostGIS, Redis, RabbitMQ, NGINX, and the DevOps/observability toolchain) but leaves exact version pinning and local resource sizing to implementation kickoff.
+The LIEN Master Blueprint specifies the approved technology families (Java / Spring Boot, Next.js / React / TypeScript, PostgreSQL / PostGIS, Redis, RabbitMQ, NGINX, and the deployment and observability toolchain) but leaves exact version pinning and local resource sizing to implementation kickoff.
 
 Running all 10 domain microservices, 3 Next.js portals, stateful data stores, CI tools, and observability stacks simultaneously on a single laptop would exceed typical RAM budgets.
 

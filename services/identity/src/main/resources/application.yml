@@ -1,0 +1,48 @@
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+
+spring:
+  application:
+    name: identity-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/lien_db?currentSchema=identity}
+    username: ${DB_USERNAME:lien_identity}
+    password: ${DB_PASSWORD:dev_identity_local_only}
+
+  jpa:
+    hibernate:
+      # Flyway owns schema changes; Hibernate only validates they match entities
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: identity
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    schemas: identity
+    default-schema: identity
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+
+lien:
+  jwt:
+    # Must be at least 32 characters; override via JWT_SECRET env var in Docker/prod
+    secret: ${JWT_SECRET:dev_only_replace_this_with_a_32_byte_secret_key!}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+  bootstrap-admin:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:true}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:admin@lien.local}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:Admin@12345}
+    full-name: ${BOOTSTRAP_ADMIN_NAME:LIEN Admin}

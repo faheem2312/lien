@@ -1,14 +1,14 @@
 # LIEN — Multi-Service Mobility & On-Demand Delivery Platform
 
 > *One platform. Every connection.*  
-> A local-first, web-first portfolio platform demonstrating enterprise Java/Spring Boot microservices, Next.js portals, event-driven architecture, and production-style DevOps/SRE workflows.
+> A local-first, web-first multi-service platform built with Java/Spring Boot microservices, Next.js portals, event-driven architecture, and automated container deployment and observability.
 
 ## Architecture Overview
 - **Portals (`apps/`)**: Customer, Partner, and Admin web apps (Next.js, React, TypeScript, Tailwind CSS).
 - **Gateway (`infra/nginx/`)**: NGINX reverse proxy (`/api/v1`, WebSockets, `X-Request-ID`, rate limiting).
 - **Domain Services (`services/`)**: 10 Java 21 / Spring Boot 3.4 microservices (`identity`, `partner`, `ride`, `delivery`, `grocery`, `dispatch`, `location`, `pricing`, `payment`, `notification`).
 - **Data & Messaging**: PostgreSQL 16 + PostGIS 3.4 (isolated schemas per service), Redis 7, RabbitMQ 3.13.
-- **DevOps & SRE**: Docker Compose (profiles), Kind, Helm, ArgoCD, Jenkins, SonarQube, Trivy, Prometheus, Grafana, Loki, optional Terraform/AWS.
+- **Deployment & Observability**: Docker Compose (profiles), Kind, Helm, ArgoCD, Jenkins, SonarQube, Trivy, Prometheus, Grafana, Loki, optional Terraform/AWS.
 
 See [ADR-0001](docs/adr/0001-tech-stack-versions.md) for pinned versions and local resource strategy.
 
@@ -46,5 +46,5 @@ docker compose --env-file .env -f infra/compose/docker-compose.yml --profile cor
 - [ ] **M4 — Parcel**
 - [ ] **M5 — Grocery**
 - [ ] **M6 — Payments & Admin**
-- [ ] **M7 — DevOps / SRE** (Jenkins, SonarQube, Trivy, Kind, Helm, ArgoCD, Prometheus/Grafana/Loki)
-- [ ] **M8 — Portfolio Release**
+- [ ] **M7 — Deployment & Observability**: Jenkins, SonarQube, Trivy, Kind, Helm, ArgoCD, Prometheus, Grafana, Loki
+- [ ] **M8 — Release Documentation**: Demo guide, architecture diagrams, verification evidence, and optional cloud plan
