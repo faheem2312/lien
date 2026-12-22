@@ -28,6 +28,7 @@
     <!-- Child modules are added incrementally per milestone -->
     <modules>
         <module>identity</module>
+        <module>partner</module>
     </modules>
 
     <!-- Version pins ONLY (services opt in to what they need) -->
