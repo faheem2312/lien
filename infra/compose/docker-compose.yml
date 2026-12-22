@@ -103,6 +103,31 @@ services:
     networks:
       - lien_net
 
+  partner:
+    build:
+      context: ../../services
+      dockerfile: partner/Dockerfile
+    profiles: ["m1"]
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8082
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}?currentSchema=partner
+      DB_USERNAME: lien_partner
+      DB_PASSWORD: dev_partner_local_only
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8082/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    mem_limit: 384m
+    networks:
+      - lien_net
+
 volumes:
   postgres_data:
   rabbitmq_data:

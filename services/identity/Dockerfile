@@ -8,7 +8,7 @@ COPY identity/src ./identity/src
 
 # Cache ~/.m2 across builds and only download what identity actually uses
 RUN --mount=type=cache,target=/root/.m2 \
-    mvn -B -pl identity package
+    mvn -B -N install && mvn -B -f identity/pom.xml package
 
 # Stage 2: Minimal non-root runtime image
 FROM eclipse-temurin:21-jre-alpine
