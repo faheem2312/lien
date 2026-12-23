@@ -89,18 +89,18 @@ public class Ride {
                 this.status = RideStatus.ACCEPTED;
             }
             case ARRIVE -> {
-                requireAssignedPartner(actorAccountId, actorRole);
                 requireStatus(RideStatus.ACCEPTED, action);
+                requireAssignedPartner(actorAccountId, actorRole);
                 this.status = RideStatus.DRIVER_ARRIVED;
             }
             case START -> {
-                requireAssignedPartner(actorAccountId, actorRole);
                 requireStatus(RideStatus.DRIVER_ARRIVED, action);
+                requireAssignedPartner(actorAccountId, actorRole);
                 this.status = RideStatus.IN_PROGRESS;
             }
             case COMPLETE -> {
-                requireAssignedPartner(actorAccountId, actorRole);
                 requireStatus(RideStatus.IN_PROGRESS, action);
+                requireAssignedPartner(actorAccountId, actorRole);
                 this.status = RideStatus.COMPLETED;
             }
             case CANCEL -> {
