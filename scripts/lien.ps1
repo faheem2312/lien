@@ -13,7 +13,8 @@ $ComposeArgs = @(
     "--env-file", ".env",
     "-f", "infra/compose/docker-compose.yml",
     "--profile", "core",
-    "--profile", "m1"
+    "--profile", "m1",
+    "--profile", "m2"
 )
 
 switch ($Action) {
