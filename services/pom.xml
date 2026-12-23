@@ -29,6 +29,7 @@
     <modules>
         <module>identity</module>
         <module>partner</module>
+        <module>pricing</module>
     </modules>
 
     <!-- Version pins ONLY (services opt in to what they need) -->
