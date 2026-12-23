@@ -40,7 +40,7 @@ services:
       - lien_net
 
   rabbitmq:
-    image: rabbitmq:3.13-management-alpine
+    image: rabbitmq:4-management-alpine
     profiles: ["core"]
     restart: unless-stopped
     environment:
