@@ -32,6 +32,7 @@
         <module>pricing</module>
         <module>ride</module>
         <module>location</module>
+        <module>dispatch</module>
     </modules>
 
     <!-- Version pins ONLY (services opt in to what they need) -->
