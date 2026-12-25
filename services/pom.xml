@@ -31,6 +31,7 @@
         <module>partner</module>
         <module>pricing</module>
         <module>ride</module>
+        <module>location</module>
     </modules>
 
     <!-- Version pins ONLY (services opt in to what they need) -->
