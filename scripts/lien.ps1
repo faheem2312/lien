@@ -14,7 +14,8 @@ $ComposeArgs = @(
     "-f", "infra/compose/docker-compose.yml",
     "--profile", "core",
     "--profile", "m1",
-    "--profile", "m2"
+    "--profile", "m2",
+    "--profile", "m3"
 )
 
 switch ($Action) {

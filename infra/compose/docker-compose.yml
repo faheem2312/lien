@@ -181,6 +181,35 @@ services:
     networks:
       - lien_net
 
+  location:
+    build:
+      context: ../../services
+      dockerfile: location/Dockerfile
+    profiles: ["m3"]
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8085
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}?currentSchema=location
+      DB_USERNAME: lien_location
+      DB_PASSWORD: dev_location_local_only
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8085/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    mem_limit: 384m
+    networks:
+      - lien_net
+
 volumes:
   postgres_data:
   rabbitmq_data:
