@@ -272,6 +272,31 @@ services:
     networks:
       - lien_net
 
+  grocery:
+    build:
+      context: ../../services
+      dockerfile: grocery/Dockerfile
+    profiles: ["m5"]
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: 8088
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}?currentSchema=grocery
+      DB_USERNAME: lien_grocery
+      DB_PASSWORD: dev_grocery_local_only
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8088/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    mem_limit: 384m
+    networks:
+      - lien_net
+
 volumes:
   postgres_data:
   rabbitmq_data:
