@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8087}
+  shutdown: graceful
+
+spring:
+  application:
+    name: delivery-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/lien_db?currentSchema=delivery}
+    username: ${DB_USERNAME:lien_delivery}
+    password: ${DB_PASSWORD:dev_delivery_local_only}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: delivery
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    schemas: delivery
+    default-schema: delivery
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+
+lien:
+  jwt:
+    secret: ${JWT_SECRET:dev_only_replace_this_with_a_32_byte_secret_key!}
+  pricing:
+    base-url: ${PRICING_SERVICE_URL:http://pricing:8083}
+  delivery:
+    otp-ttl-seconds: ${DELIVERY_OTP_TTL_SECONDS:3600}
+    max-otp-attempts: ${DELIVERY_MAX_OTP_ATTEMPTS:5}
