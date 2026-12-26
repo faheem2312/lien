@@ -15,7 +15,8 @@ $ComposeArgs = @(
     "--profile", "core",
     "--profile", "m1",
     "--profile", "m2",
-    "--profile", "m3"
+    "--profile", "m3",
+    "--profile", "m4"
 )
 
 switch ($Action) {
