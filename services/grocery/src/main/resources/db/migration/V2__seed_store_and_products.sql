@@ -1,0 +1,11 @@
+INSERT INTO stores (id, name, area, active)
+VALUES ('11111111-1111-1111-1111-111111111111', 'LIEN Fresh Mart', 'Dadar West', TRUE)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO products (id, store_id, sku, name, category, unit_price_minor, currency, stock_qty)
+VALUES
+    ('22222222-2222-2222-2222-222222222201', '11111111-1111-1111-1111-111111111111', 'MILK-1L',   'Fresh Milk 1L',      'Dairy',   6400,  'INR', 20),
+    ('22222222-2222-2222-2222-222222222202', '11111111-1111-1111-1111-111111111111', 'BREAD-400', 'Whole Wheat Bread',  'Bakery',  5000,  'INR', 15),
+    ('22222222-2222-2222-2222-222222222203', '11111111-1111-1111-1111-111111111111', 'EGGS-12',   'Farm Eggs (12 pc)',  'Dairy',   9600,  'INR', 10),
+    ('22222222-2222-2222-2222-222222222204', '11111111-1111-1111-1111-111111111111', 'APPLE-1KG', 'Red Apples 1kg',     'Produce', 18000, 'INR', 5)
+ON CONFLICT (store_id, sku) DO NOTHING;
