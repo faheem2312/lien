@@ -36,6 +36,7 @@
         <module>delivery</module>
         <module>grocery</module>
         <module>payment</module>
+        <module>notification</module>
     </modules>
 
     <!-- Version pins ONLY (services opt in to what they need) -->
