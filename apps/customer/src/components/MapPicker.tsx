@@ -102,7 +102,7 @@ export function MapPicker({
     };
   }, []);
 
-  // Update markers & dashed route line whenever coordinates change
+  // Update markers & snap route to real roads via OSRM (falls back to straight line if offline)
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -110,18 +110,46 @@ export function MapPicker({
     pickupMarkerRef.current?.setLngLat([pickup.lon, pickup.lat]);
     destMarkerRef.current?.setLngLat([destination.lon, destination.lat]);
 
-    const src = map.getSource("route") as maplibregl.GeoJSONSource | undefined;
-    src?.setData({
-      type: "Feature",
-      properties: {},
-      geometry: {
-        type: "LineString",
-        coordinates: [
-          [pickup.lon, pickup.lat],
-          [destination.lon, destination.lat],
-        ],
-      },
-    });
+    const controller = new AbortController();
+
+    async function drawRoute() {
+      let coords: [number, number][] = [
+        [pickup.lon, pickup.lat],
+        [destination.lon, destination.lat],
+      ];
+
+      try {
+        const url =
+          `https://router.project-osrm.org/route/v1/driving/` +
+          `${pickup.lon},${pickup.lat};${destination.lon},${destination.lat}` +
+          `?overview=full&geometries=geojson`;
+        const res = await fetch(url, { signal: controller.signal });
+        if (res.ok) {
+          const data = await res.json();
+          const geometry = data?.routes?.[0]?.geometry?.coordinates;
+          if (Array.isArray(geometry) && geometry.length > 1) {
+            coords = geometry;
+          }
+        }
+      } catch {
+        // Fallback silently to straight line if aborted or offline
+      }
+
+      const src = map?.getSource("route") as maplibregl.GeoJSONSource | undefined;
+      src?.setData({
+        type: "Feature",
+        properties: {},
+        geometry: { type: "LineString", coordinates: coords },
+      });
+    }
+
+    if (map.isStyleLoaded()) {
+      drawRoute();
+    } else {
+      map.once("load", drawRoute);
+    }
+
+    return () => controller.abort();
   }, [pickup, destination]);
 
   return (
